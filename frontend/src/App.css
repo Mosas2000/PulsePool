@@ -1,0 +1,268 @@
+:root {
+  --bg-primary: #0a0e27;
+  --bg-secondary: #141b3d;
+  --text-primary: #ffffff;
+  --text-secondary: #8b92b2;
+  --accent-up: #00d4aa;
+  --accent-down: #ff6b9d;
+  --border: #1e2640;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.app {
+  min-height: 100vh;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.create-market-section {
+  max-width: 1400px;
+  margin: 0 auto 40px;
+}
+
+.create-market-section h2 {
+  font-size: 20px;
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+}
+
+.create-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.create-buttons button {
+  padding: 12px 24px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.create-buttons button:hover:not(:disabled) {
+  border-color: var(--accent-up);
+  background: rgba(0, 212, 170, 0.1);
+}
+
+.create-buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.markets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.market-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.market-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.market-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.status {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status.active {
+  background: rgba(0, 212, 170, 0.1);
+  color: var(--accent-up);
+}
+
+.status.ended {
+  background: rgba(139, 146, 178, 0.1);
+  color: var(--text-secondary);
+}
+
+.price-info {
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.pools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.pool {
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.pool.up {
+  background: rgba(0, 212, 170, 0.05);
+}
+
+.pool.down {
+  background: rgba(255, 107, 157, 0.05);
+}
+
+.pool-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pool.up .pool-header {
+  color: var(--accent-up);
+}
+
+.pool.down .pool-header {
+  color: var(--accent-down);
+}
+
+.pool-amount {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.bet-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.outcome-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.outcome-selector button {
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-primary);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.outcome-selector button:hover {
+  border-color: var(--accent-up);
+}
+
+.outcome-selector button.selected {
+  background: var(--accent-up);
+  border-color: var(--accent-up);
+  color: var(--bg-primary);
+}
+
+input[type="number"] {
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.bet-button {
+  padding: 14px;
+  background: var(--accent-up);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.bet-button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.bet-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.outcome {
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.connect-prompt {
+  text-align: center;
+  margin-top: 100px;
+}
+
+.connect-prompt h2 {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.empty-state {
+  text-align: center;
+  margin-top: 100px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .markets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .create-buttons {
+    flex-direction: column;
+  }
+}
