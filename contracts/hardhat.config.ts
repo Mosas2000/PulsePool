@@ -25,6 +25,24 @@ const config: HardhatUserConfig = {
         : [],
     },
   },
+  etherscan: {
+    apiKey: {
+      somniaTestnet: "empty",
+    },
+    customChains: [
+      {
+        network: "somniaTestnet",
+        chainId: 50312,
+        urls: {
+          apiURL: "https://shannon-explorer.somnia.network/api",
+          browserURL: "https://shannon-explorer.somnia.network",
+        },
+      },
+    ],
+  },
+  sourcify: {
+    enabled: false,
+  },
 };
 
 export default config;

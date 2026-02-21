@@ -19,7 +19,7 @@ export const somniaTestnet = defineChain({
 
 export const config = getDefaultConfig({
   appName: 'PulsePool',
-  projectId: 'YOUR_PROJECT_ID',
+  projectId: 'd7c525b708d662543689b4bcfff1b02a',
   chains: [somniaTestnet],
   ssr: false,
 });
